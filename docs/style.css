@@ -46,6 +46,7 @@ main { min-width: 0; min-height: 38rem; }
 .workspace-tools { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; background: #f5f8f9; border-bottom: 1px solid var(--rule); padding: .75rem clamp(.8rem, 2vw, 1.65rem); }
 .profile-control { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; }
 .profile-control label, .chart-controls label, .flow-control label { font-size: .82rem; font-weight: 700; }
+.profile-scope { flex: 0 0 100%; color: var(--muted); font-size: .8rem; }
 select, .quiet-button { min-height: 2.45rem; max-width: 100%; padding: .3rem .58rem; background: var(--sheet); color: var(--ink); border: 1px solid #81959e; border-radius: .2rem; }
 .quiet-button { margin-left: auto; background: transparent; color: var(--accent); border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
 .quiet-button:hover, .forest-label:hover, .view-toggle button:hover { background: var(--pale); }
@@ -80,7 +81,8 @@ input[type="checkbox"] { width: 1.04rem; height: 1.04rem; accent-color: var(--ac
 .forest-mark, .high-mark, .axis-track { position: relative; min-width: 0; }
 .axis-track { height: 1.5rem; }
 .axis-track span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; color: var(--muted); font-size: .73rem; }
-.forest-row { min-height: 4.25rem; border-top: 1px solid var(--rule); padding-inline: .35rem; }
+.forest-row { min-height: 4.25rem; border-top: 1px solid var(--rule); padding-inline: .35rem; cursor: pointer; }
+.forest-row:hover { background: #f5f8f9; }
 .forest-row[data-active="true"], .high-row[data-active="true"] { background: var(--pale); }
 .forest-row[data-group="all"] { background: #f1f3f4; }
 .forest-label { display: block; text-align: left; width: 100%; min-height: 2.7rem; font-size: .9rem; font-weight: 670; background: transparent; color: var(--ink); border: 0; padding: .25rem .15rem; }
@@ -140,6 +142,8 @@ input[type="checkbox"] { width: 1.04rem; height: 1.04rem; accent-color: var(--ac
 .detail-table thead th { background: var(--pale); }
 .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem 2rem; padding-top: .95rem; border-top: 2px solid var(--ink); }
 .method-grid p { margin-top: .45rem; color: var(--muted); font-size: .93rem; }
+.sample-steps { margin: .65rem 0 0; padding-left: 1.3rem; font-size: .93rem; }
+.sample-steps li + li { margin-top: .24rem; }
 .method-grid ul { padding-left: 1.05rem; margin: .45rem 0 0; font-size: .9rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; color: var(--muted); font-size: .84rem; padding: 1.05rem 0 1.35rem; }
 

@@ -142,7 +142,10 @@ function renderForest() {
     label.setAttribute("aria-controls", "contrast-detail");
     label.setAttribute("aria-label", group.name + ": " + contrastDescription(row) + ". Mostra el detall.");
     label.append(node("span", "", "PIR < 1: " + number(row.n_low) + " / PIR ≥ 4: " + number(row.n_high)));
-    label.addEventListener("click", () => selectContrast(row));
+    line.addEventListener("click", () => {
+      label.focus({ preventScroll: true });
+      selectContrast(row);
+    });
     const mark = node("div", "forest-mark");
     intervalMark(mark, contrastScale, contrastTicks, group.color,
       row.relative_diff_pct, row.ci_low_pct, row.ci_high_pct, row.smoking === "all");
