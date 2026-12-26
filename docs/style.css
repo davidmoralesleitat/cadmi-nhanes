@@ -41,8 +41,6 @@ button, select, summary { cursor: pointer; }
 .workspace-nav a:hover { background: #d7e3e7; }
 .workspace-nav a[aria-current="page"] { color: var(--accent); border-color: var(--accent); background: var(--sheet); }
 .workspace-nav a:focus-visible { outline-offset: -3px; }
-.sample-note { margin: 1.45rem .8rem 0; padding: .85rem .14rem 0; border-top: 1px solid #a8b7bd; color: var(--muted); font-size: .82rem; }
-.sample-note strong { display: block; font: bold 1.68rem/1.06 var(--serif); color: var(--ink); margin-bottom: .28rem; }
 
 main { min-width: 0; min-height: 38rem; }
 .workspace-tools { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; background: #f5f8f9; border-bottom: 1px solid var(--rule); padding: .75rem clamp(.8rem, 2vw, 1.65rem); }
@@ -56,6 +54,8 @@ select, .quiet-button { min-height: 2.45rem; max-width: 100%; padding: .3rem .58
 .view { padding: clamp(1rem, 2.4vw, 2rem); }
 .section-intro { max-width: 60rem; margin-bottom: clamp(.85rem, 2vw, 1.5rem); }
 .section-intro p { margin-top: .55rem; color: var(--muted); max-width: 82ch; }
+.section-intro .sample-note { margin-top: .7rem; font-size: .88rem; }
+.sample-note strong { color: var(--ink); font-variant-numeric: tabular-nums; }
 .view-end { margin-top: 1.4rem; display: flex; justify-content: end; }
 .view-next { display: inline-flex; gap: .5rem; align-items: baseline; font-size: .88rem; font-weight: 700; }
 
@@ -160,8 +160,6 @@ input[type="checkbox"] { width: 1.04rem; height: 1.04rem; accent-color: var(--ac
   .workspace-nav { padding: 0; border-right: 0; border-bottom: 1px solid var(--rule); }
   .workspace-nav nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
   .workspace-nav a { border-left: 0; border-bottom: 3px solid transparent; padding: .55rem .6rem; }
-  .sample-note { margin: 0; padding: .3rem .6rem; border-top: 1px solid var(--rule); font-size: .73rem; }
-  .sample-note strong { display: inline; margin-right: .25rem; font-size: .9rem; }
   main { min-height: 0; }
 }
 @media (max-width: 40rem) {
