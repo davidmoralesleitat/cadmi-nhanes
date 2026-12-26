@@ -163,6 +163,7 @@ function renderForest() {
 function updateForestDetail(row) {
   const detail = get("contrast-detail");
   detail.hidden = !row;
+  get("general-reading").hidden = !!row;
   detail.replaceChildren();
   for (const button of get("forest").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.forest === state.pinned));
@@ -194,6 +195,9 @@ function selectContrast(row) {
 }
 
 function updateHighlights() {
+  const selection = get("active-selection");
+  selection.hidden = !state.highlight;
+  selection.textContent = state.highlight ? "Selecció: " + smoking[state.highlight].name.toLowerCase() : "";
   for (const el of document.querySelectorAll(".forest-row, .dist-row")) {
     el.dataset.active = String(el.dataset.group === state.highlight);
   }
@@ -377,6 +381,7 @@ function ribbon(left, right, start, end) {
 
 function renderFlows() {
   const container = get("flows");
+  if (!container.clientWidth) return;
   const width = Math.max(270, container.clientWidth);
   const height = width < 500 ? 325 : 370;
   const bands = (height - 66) / 100;
@@ -469,6 +474,33 @@ function renderProfile() {
   updateHighlights();
 }
 
+function showP90Panel(id) {
+  for (const button of document.querySelectorAll("[data-p90-panel]")) {
+    const active = button.dataset.p90Panel === id;
+    button.setAttribute("aria-pressed", String(active));
+    get(button.dataset.p90Panel).hidden = !active;
+  }
+  if (id === "high-composition") renderFlows();
+}
+
+function showView(focusHeading = false) {
+  const requested = location.hash.slice(1);
+  const views = [...document.querySelectorAll("[data-view]")];
+  const current = views.find((view) => view.id === requested) || get("contrast");
+  if (focusHeading && requested && requested !== current.id) return;
+  for (const view of views) view.hidden = view !== current;
+  for (const link of document.querySelectorAll("[data-view-link]")) {
+    if (link.hash === "#" + current.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  get("workspace-tools").hidden = get("results").hidden || current.id === "metode";
+  if (current.id === "llindar") renderFlows();
+  if (focusHeading) {
+    current.querySelector("h2").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
 function readData(name) {
   return d3.csv("data/" + name + ".csv", d3.autoType);
 }
@@ -497,6 +529,9 @@ async function start() {
     "). És una comparació descriptiva amb incertesa.";
   renderDistribution();
   prepareFlows();
+  for (const button of document.querySelectorAll("[data-p90-panel]")) {
+    button.addEventListener("click", () => showP90Panel(button.dataset.p90Panel));
+  }
   get("profile").addEventListener("change", () => {
     state.cell = null;
     renderProfile();
@@ -514,15 +549,19 @@ async function start() {
     get("high-smoking").value = "current";
     get("flow-profile").value = "all";
     state.highlight = state.cell = state.pinned = null;
+    showP90Panel("high-within");
     renderProfile();
     get("selection-status").textContent = "Vista inicial restablerta.";
   });
   renderProfile();
   get("results").hidden = false;
   get("load-status").hidden = true;
-  renderFlows();
+  showView();
   new ResizeObserver(renderFlows).observe(get("flows"), { box: "border-box" });
 }
+
+showView();
+window.addEventListener("hashchange", () => showView(true));
 
 start().catch((error) => {
   console.error(error);

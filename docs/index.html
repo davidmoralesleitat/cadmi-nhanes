@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Una exploració de les diferències de cadmi en sang segons els ingressos i el tabaquisme, amb dades de NHANES 2021–2023.">
-  <meta name="theme-color" content="#faf8f2">
+  <meta name="theme-color" content="#ffffff">
   <title>Cadmi en sang, ingressos i tabaquisme</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -13,80 +13,80 @@
 </head>
 <body>
   <a class="skip" href="#contingut">Salta al contingut</a>
-  <header class="masthead">
-    <div class="wrap mast-inner">
-      <a class="wordmark" href="#contingut">Cadmi en sang</a>
-      <nav aria-label="Seccions">
-        <a href="#contrast">Contrast</a><a href="#perfils">Perfils</a><a href="#llindar">P90</a><a href="#metode">Mètode</a>
-      </nav>
-    </div>
+  <header class="masthead shell-width">
+    <h1 class="identity"><a href="#contrast">Cadmi en sang</a><span>Ingressos i tabaquisme</span></h1>
+    <p class="edition">NHANES 2021–2023<span>Estats Units</span></p>
   </header>
-  <main id="contingut">
-    <header class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="source-label">Enquesta NHANES als Estats Units, 2021–2023</p>
-          <h1>Cadmi en sang, <span>ingressos i tabaquisme</span></h1>
-          <p class="hero-question">Si comparem persones amb hàbits semblants de tabaquisme, hi continua havent diferències de cadmi en sang segons els ingressos?</p>
-        </div>
-        <div class="hero-note">
-          <p class="hero-number" id="sample-count">5.229</p>
-          <p class="hero-label">adults a la mostra analítica</p>
-          <p>El fum del tabac és una de les fonts de cadmi. Per comparar els ingressos, els situem en relació amb el llindar de pobresa de cada família. D’això en diem <abbr title="Ràtio d’ingressos respecte del llindar de pobresa">PIR</abbr>.</p>
-          <a href="#contrast">Explora la comparació <span aria-hidden="true">↓</span></a>
-        </div>
+  <div class="workspace shell-width">
+    <aside class="workspace-nav">
+      <nav aria-label="Vistes de la visualització">
+        <a href="#contrast" data-view-link>Contrast <span>Ingressos i tabaquisme</span></a>
+        <a href="#perfils" data-view-link>Perfils <span>Mitjanes i distribucions</span></a>
+        <a href="#llindar" data-view-link>Percentil 90 <span>Proporcions i composició</span></a>
+        <a href="#metode" data-view-link>Mètode <span>Mostra, pesos i fonts</span></a>
+      </nav>
+      <div class="sample-note">
+        <strong id="sample-count">5.229</strong>
+        <span>adults a la mostra analítica</span>
       </div>
-    </header>
-
-    <div class="wrap content">
+    </aside>
+    <main id="contingut" tabindex="-1">
+      <div class="workspace-tools" id="workspace-tools" hidden>
+        <div class="profile-control">
+          <label for="profile">Perfil demogràfic</label>
+          <select id="profile">
+            <option value="all">Tots els adults</option>
+            <optgroup label="Per edat">
+              <option value="18-39">18–39 anys</option><option value="40-59">40–59 anys</option><option value="60+">60 anys o més</option>
+            </optgroup>
+            <optgroup label="Per sexe registrat">
+              <option value="male">Homes</option><option value="female">Dones</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="selection-chip" id="active-selection" hidden></div>
+        <button id="reset" type="button" class="quiet-button">Restableix la vista</button>
+      </div>
       <p id="load-status" role="status">S’estan carregant els resultats…</p>
+      <p id="selection-status" role="status" class="sr-only"></p>
       <noscript><p class="notice">Cal activar JavaScript per explorar les estimacions. També pots consultar les <a href="data/contrasts.csv">dades del contrast en CSV</a>.</p></noscript>
       <div id="results" hidden>
-        <section id="contrast" aria-labelledby="contrast-title">
+        <section class="view" id="contrast" aria-labelledby="contrast-title" data-view>
           <div class="section-intro">
-            <h2 id="contrast-title">La diferència per ingressos, dins de cada grup</h2>
+            <h2 id="contrast-title" tabindex="-1">La diferència per ingressos, dins de cada grup</h2>
             <p>Dins de cada categoria de tabaquisme, comparem la mitjana geomètrica de cadmi en sang de les persones per sota del llindar de pobresa (<strong>PIR &lt; 1</strong>) amb la de les que tenen ingressos d’almenys quatre vegades aquest llindar (<strong>PIR ≥ 4</strong>).</p>
           </div>
-          <div class="chart-panel">
-            <div class="chart-controls">
-              <div>
-                <label for="profile">Perfil demogràfic</label>
-                <select id="profile">
-                  <option value="all">Tots els adults</option>
-                  <optgroup label="Per edat">
-                    <option value="18-39">18–39 anys</option><option value="40-59">40–59 anys</option><option value="60+">60 anys o més</option>
-                  </optgroup>
-                  <optgroup label="Per sexe registrat">
-                    <option value="male">Homes</option><option value="female">Dones</option>
-                  </optgroup>
-                </select>
+          <div class="contrast-layout">
+            <div class="chart-panel primary-plot">
+              <div class="chart-caption">
+                <span><span class="legend-line" aria-hidden="true"></span> Punt estimat i interval de confiança del 95%</span>
+                <label class="checkbox"><input type="checkbox" id="show-overall" checked> Mostra la referència agregada</label>
               </div>
-              <label class="checkbox"><input type="checkbox" id="show-overall" checked> Mostra la referència agregada</label>
-              <button id="reset" type="button" class="quiet-button">Restableix la vista</button>
+              <div id="forest"></div>
+              <p class="scale-title">Diferència relativa respecte de PIR ≥ 4</p>
+              <details class="data-table"><summary>Consulta la taula del contrast</summary><div id="contrast-table" class="table-scroll"></div></details>
             </div>
-            <p id="selection-status" role="status" class="sr-only"></p>
-            <div class="chart-caption"><span><span class="legend-line" aria-hidden="true"></span> Punt estimat i interval de confiança del 95%</span><span>Diferència relativa respecte de PIR ≥ 4</span></div>
-            <div id="forest"></div>
-            <p class="chart-note">A la dreta del 0%, la mitjana és més alta en el grup amb PIR &lt; 1. Si l’interval creua el 0%, les dades són compatibles amb diferències en tots dos sentits.</p>
-            <p id="forest-note" class="note-band"></p>
-            <div id="contrast-detail" class="contrast-detail" hidden></div>
-            <details class="data-table"><summary>Consulta la taula del contrast</summary><div id="contrast-table" class="table-scroll"></div></details>
+            <aside class="reading-pane" aria-label="Interpretació del contrast">
+              <div id="contrast-detail" class="contrast-detail" hidden></div>
+              <div id="general-reading">
+                <h3>Què hi veiem?</h3>
+                <p id="main-reading"></p>
+              </div>
+              <details class="chart-help"><summary>Com es llegeix el gràfic?</summary>
+                <p>A la dreta del 0%, la mitjana és més alta amb PIR &lt; 1. Si l’interval creua el 0%, les dades són compatibles amb diferències en tots dos sentits.</p>
+                <p id="forest-note"></p>
+              </details>
+              <a class="view-next" href="#perfils">Compara els perfils <span aria-hidden="true">→</span></a>
+            </aside>
           </div>
-          <p id="main-reading" class="reading"></p>
         </section>
 
-        <section id="perfils" aria-labelledby="profiles-title">
+        <section class="view" id="perfils" aria-labelledby="profiles-title" data-view>
           <div class="section-intro">
-            <h2 id="profiles-title">Més enllà dels dos extrems</h2>
-            <p>Entre el tram més baix i el més alt hi ha dos grups més. El mapa mostra com es reparteixen les mitjanes entre els quatre trams. Al costat pots veure fins a quin punt se superposen les concentracions dels tres grups de tabaquisme.</p>
+            <h2 id="profiles-title" tabindex="-1">Més enllà dels dos extrems</h2>
+            <p>El mapa mostra com canvia la mitjana al llarg dels quatre trams d’ingressos. Els violins mostren fins a quin punt se superposen les concentracions dels tres grups de tabaquisme.</p>
           </div>
           <div class="context-grid">
-            <article class="chart-panel context-panel" aria-labelledby="heat-title">
-              <h3 id="heat-title">Concentració pels quatre trams de PIR</h3>
-              <p id="heat-subtitle" class="chart-note"></p>
-              <div id="heat"></div>
-              <div id="heat-detail" class="inline-detail" aria-live="polite"></div>
-            </article>
             <article class="chart-panel context-panel" aria-labelledby="distribution-title">
               <h3 id="distribution-title">Com es distribueix el cadmi</h3>
               <p class="chart-note">El violí s’eixampla on es concentren més mesures. El punt marca la mitjana geomètrica i el segment recull el 50% central de les concentracions.</p>
@@ -94,15 +94,26 @@
               <p class="chart-note">Densitat ponderada per a tots els adults, en escala logarítmica. La línia discontínua marca el P90. El pic a l’extrem baix inclou valors substituïts pel laboratori sota el límit de detecció.</p>
               <details class="data-table"><summary>Consulta el resum de les distribucions</summary><div id="distribution-table" class="table-scroll"></div></details>
             </article>
+            <article class="chart-panel context-panel" aria-labelledby="heat-title">
+              <h3 id="heat-title">Concentració pels quatre trams de PIR</h3>
+              <p id="heat-subtitle" class="chart-note"></p>
+              <div id="heat"></div>
+              <div id="heat-detail" class="inline-detail" aria-live="polite"></div>
+            </article>
           </div>
+          <div class="view-end"><a class="view-next" href="#llindar">Explora la part alta de la distribució <span aria-hidden="true">→</span></a></div>
         </section>
 
-        <section id="llindar" aria-labelledby="high-title">
+        <section class="view" id="llindar" aria-labelledby="high-title" data-view>
           <div class="section-intro">
-            <h2 id="high-title">Qui supera el percentil 90 de cadmi?</h2>
-            <p>Fem servir el mateix llindar de <strong id="p90"></strong> per a tots els grups. Cada fila respon quina part del seu grup supera aquest valor.</p>
+            <h2 id="high-title" tabindex="-1">Qui supera el percentil 90 de cadmi?</h2>
+            <p>Fem servir el mateix llindar de <strong id="p90"></strong> per a tots els grups. Pots veure la proporció dins de cada grup o com es reparteix tota la mostra.</p>
           </div>
-          <div class="chart-panel">
+          <div class="view-toggle" role="group" aria-label="Compara els denominadors">
+            <button type="button" data-p90-panel="high-within" aria-pressed="true" aria-controls="high-within">Dins de cada grup</button>
+            <button type="button" data-p90-panel="high-composition" aria-pressed="false" aria-controls="high-composition">Tota la mostra</button>
+          </div>
+          <div class="chart-panel" id="high-within">
             <div class="chart-controls">
               <div>
                 <label for="high-smoking">Categoria de tabaquisme</label>
@@ -115,7 +126,7 @@
             <div id="high"></div>
             <details class="data-table"><summary>Consulta la taula de proporcions</summary><div id="high-table" class="table-scroll"></div></details>
           </div>
-          <article class="chart-panel flow-panel" aria-labelledby="flow-title">
+          <article class="chart-panel flow-panel" id="high-composition" aria-labelledby="flow-title" hidden>
             <h3 id="flow-title">Com es reparteix tota la mostra?</h3>
             <p class="chart-note">Segueix les bandes des dels ingressos fins al tabaquisme i el P90. L’amplada de cada banda és la seva part del pes total de la mostra. Les bandes grises agrupen els perfils que no tenen prou precisió per desglossar-los pel P90.</p>
             <div class="flow-control">
@@ -127,11 +138,12 @@
             <p id="flow-detail" class="inline-detail" aria-live="polite"></p>
             <details class="data-table"><summary>Consulta la taula de les bandes</summary><div id="flow-table" class="table-scroll"></div></details>
           </article>
+          <div class="view-end"><a class="view-next" href="#metode">Consulta com s’han calculat les estimacions <span aria-hidden="true">→</span></a></div>
         </section>
       </div>
 
-      <section id="metode" aria-labelledby="method-title">
-        <div class="section-intro"><h2 id="method-title">Dades, mètode i límits</h2></div>
+      <section class="view" id="metode" aria-labelledby="method-title" data-view>
+        <div class="section-intro"><h2 id="method-title" tabindex="-1">Dades, mètode i límits</h2></div>
         <div class="method-grid">
           <div>
             <h3>De l’enquesta a la mostra</h3>
@@ -164,10 +176,10 @@
           </div>
         </div>
       </section>
-    </div>
-  </main>
+    </main>
+  </div>
   <footer>
-    <div class="wrap footer-inner"><span>David Morales De León, Visualització de dades</span><a href="https://github.com/davidmoralesleitat/cadmi-nhanes">Codi del web</a><a href="#contingut">Torna a l’inici ↑</a></div>
+    <div class="shell-width footer-inner"><span>David Morales De León, Visualització de dades</span><a href="https://github.com/davidmoralesleitat/cadmi-nhanes">Codi del web</a></div>
   </footer>
 </body>
 </html>
