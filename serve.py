@@ -21,6 +21,7 @@ def main():
         parser.exit(1, f"No s'ha pogut obrir el port {args.port}. {error}\n")
 
     with server:
+        print("Fes clic a l'enllaç per obrir el web en local.", flush=True)
         print(f"http://localhost:{server.server_port}/", flush=True)
         print("Mantén la terminal oberta. Prem Ctrl+C per aturar el servidor.", flush=True)
         try:
