@@ -9,10 +9,10 @@ Aquest projecte estudia si les diferències de cadmi en sang segons els ingresso
 Des de l’arrel del repositori:
 
 ```sh
-python -m http.server 8000 --directory docs
+python serve.py
 ```
 
-Obre [localhost:8000](http://localhost:8000/). El directori `docs/` inclou l’HTML, el CSS, el JavaScript, D3 7.9.0 i els CSV agregats que consumeixen els gràfics. Per executar el web només cal un servidor HTTP local.
+La terminal mostra [http://localhost:8000/](http://localhost:8000/). Clica aquest enllaç i mantén la terminal oberta mentre consultes el web. Si el port 8000 està ocupat, executa `python serve.py --port 8001`. El directori `docs/` inclou l’HTML, el CSS, el JavaScript, D3 7.9.0 i els CSV agregats que consumeixen els gràfics. Per executar el web només cal un servidor HTTP local.
 
 ## Dades i llicències
 
